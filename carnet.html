@@ -1,0 +1,667 @@
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Mon carnet d'adresse </title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+        <style>
+            body {
+                font-family: "Inter", sans-serif;
+                margin: 0;
+                width: 100%;
+                min-height: 100%;
+            }
+
+            /* Bloc principal du contact */
+            .contact {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                min-height: 85px;
+                padding: 12px 18px;
+                box-sizing: border-box;
+                border-radius: 20px;
+                background-color: white;
+                box-shadow: 0 0 10px 2px rgba(100, 100, 100, 0.30);
+                transition: transform 0.3s ease;
+                margin-top: 8px;
+            }
+
+            /* Image du contact */
+            .photo-contact {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            /* Informations du contact */
+            .infos-contact {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                margin-left: 15px;
+            }
+
+            /* Nom et prénom */
+            .infos-contact h4 {
+                font-size: 16px;
+                margin: 0 0 5px;
+                color: #010147;
+            }
+
+            /* Email et téléphone */
+            .infos-contact p {
+                font-size: 13px;
+                color: #A6A6A6;
+                margin: 3px 0;
+            }
+
+            /* Effet au survol */
+            .contact:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 0 10px 2px rgba(100, 100, 100, 0.50);
+            }
+
+            .container {
+                width: 100%;
+                min-height: 100vh;
+                box-sizing: border-box;
+            }
+
+            #Nom,#Prenom,#email,#Numero,#date_naissance,#lieu_naissance,#ville,#profession{
+                border: none;
+                border-radius:15px;
+                box-shadow: 0 0 10px 2px rgba(100, 100, 100, 0.30);
+                padding:15px;
+                margin: 5px;
+                width: 90%;
+                font-size: 18px;
+                font-family: "Inter", sans-serif;
+            }
+
+            #modifierNom,#Tous_contacts, #Contacts_ligne,#favoris,#Nom,#Prenom,#email,#Numero,#bouton_Envoyer,#bouton_recherche,.contact, #Image , #soleil,.nameHeader,#date_naissance,#lieu_naissance,#ville,#profession,#modifierPrenom,#modifierNumero,#modifierEmail,#boutonAnnuler {
+                transition: transform 0.3s ease;
+            }
+
+            #Nom:hover,#Prenom:hover,#email:hover,#Numero:hover,#bouton_recherche:hover,.contact:hover,#Image:hover,#soleil:hover,.nameHeader:hover,#Tous_contacts:hover,#favoris:hover,#date_naissance:hover,#lieu_naissance:hover,#ville:hover,#profession:hover,#modifierNom:hover,#modifierPrenom:hover,#modifierEmail:hover,#modifierNumero:hover,#boutonAnnuler:hover {
+                transform: translate(-5px) scale(1.02);
+                box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.98);
+
+            }
+
+            #Contacts_ligne:hover{
+                transform: translate(-5px) scale(1.02);
+            }
+
+            #bouton_recherche:hover{
+                border-color : rgb(1 1 71 / 0.98);
+                border-style : groove;
+            }
+            #bouton_Envoyer:hover {
+                box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.98);
+                transform: translate(-5px) scale(1.02);
+                background-color: rgb(1 1 71 / 0);
+            }
+
+
+            #Contacts_ligne:hover,#favoris_ligne:hover {
+                color: white;
+            }
+
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 50px;
+                height: 26px;
+                margin-right: 20px;
+            }
+
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                inset: 0;
+                background-color: #ccc;
+                border-radius: 30px;
+                transition: 0.3s;
+            }
+
+            .slider::before {
+                content: "";
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                left: 3px;
+                bottom: 3px;
+                background-color: white;
+                border-radius: 50%;
+                transition: 0.3s;
+            }
+
+            .switch input:checked + .slider {
+                background-color: #010147;
+            }
+
+            .switch input:checked + .slider::before {
+                transform: translateX(24px);
+            }
+
+            .contact {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                min-height: 85px;
+                padding: 12px 18px;
+                margin-top: 5px;
+                box-sizing: border-box;
+                border-radius: 15px;
+                background-color: white;
+                box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.22);
+                transition: transform 0.3s ease;
+
+            }
+
+            .contact:hover {
+                transform: translateY(-3px) scale(1.02);
+                box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.60);
+            }
+
+            .photo-contact {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            .infos-contact h4 {
+                margin: 0;
+            }
+
+            .infos-contact p {
+                margin: 4px 0;
+                color: #A6A6A6;
+                font-size: 13px;
+            }
+
+            .ligne-contact {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .ligne-contact img {
+                width: 16px;
+                height: 16px;
+                object-fit: contain;
+            }
+
+            .icone-action {
+                width: 25px;
+                height: 25px;
+            }
+
+            .bouton-editer,
+            .bouton-supprimer {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                border: none;
+                border-radius: 10px;
+                padding: 7px;
+                cursor: pointer;
+                margin-left: 10px;
+            }
+
+            .bouton-editer {
+                background-color: transparent;
+                color: white;
+            }
+
+            .bouton-supprimer {
+                background-color: transparent;
+            }
+
+            .bouton-editer img,
+            .bouton-supprimer img {
+                width: 20px;
+                height: 20px;
+            }
+
+
+            .modal {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            .modales {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+
+            }
+
+            .contenu-modal {
+                width: 600px;
+                max-width: 90%;
+                background: white;
+                padding: 00px 00px 15px 00px;
+                border-radius: 25px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+                text-align:center;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .contenu-modal h3 {
+                text-align: center;
+                margin-bottom: 20px;
+                margin-top: 00px;
+                padding:20px;
+            }
+
+            #formModification {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                border-radius: 25px;
+                padding:15px;
+            }
+
+            #formModification input {
+                border: none;
+                border-radius:15px;
+                box-shadow: 0 0 10px 2px rgba(100, 100, 100, 0.30);
+                padding:15px;
+                margin: 5px;
+                width: 93%;
+                font-size: 18px;
+                font-family: "Inter", sans-serif;
+            }
+
+            .actions-modal {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                margin-top: 15px;
+            }
+
+            .actions-modal button {
+                flex: 1;
+                padding: 10px;
+                border: none;
+                border-radius: 7px;
+                cursor: pointer;
+            }
+
+
+            #pagination {
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                width: 100%;
+                height: 40px;
+                padding:10px 15px 10px 15px;
+            }
+
+            html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                overflow: hidden;
+            }
+
+            .container {
+                width: 100%;
+                height: 100vh;
+                min-height: 0;
+                overflow: hidden;
+            }
+
+            #pagination button {
+                background-color: white;
+                color: #010147;
+                border: 1px solid #010147;
+                cursor: pointer;
+            }
+
+
+            #pagination button.active {
+                background-color: #010147;
+                color: white;
+                border: 1px solid #010147;
+                margin-top: 05px;
+            }
+
+            #sidebar {
+                height: 100vh;
+                width: 85%;
+                min-width: 0;
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+
+            .formula {
+                display: none;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 1000;
+                background-color: white;
+                border-radius: 25px;
+                box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.66);
+                width: 400px;
+                max-width: 90%;
+                padding: 10px;
+                margin-top: 10px;
+                margin-bottom: 10px;
+            }
+            #photoProfil {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background:rgba(0, 0, 0, 0.5);
+                justify-content: center;
+                align-items: center;
+                z-index: 2000;
+            }
+
+            #apercuPhoto {
+                width: 120px;
+                height: 120px;
+                object-fit: cover;
+                border-radius: 50%;
+            }
+
+            #Image {
+                background-color: #EFEFEF;
+                border: 1px solid #010147;
+                border-radius: 10px;
+                padding: 5px;
+                margin-bottom: 15px;
+                margin-top: 5px;
+            }
+            /* Fenêtre de confirmation */
+            #confirmation {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                justify-content: center;
+                align-items: center;
+                z-index: 2000;
+            }
+
+            /* Contenu de la fenêtre */
+            .confirmation-contenu {
+                position: relative;
+                width: 400px;
+                height: 250px;
+                max-width: 90%;
+                overflow: hidden;
+                border-radius: 25px;
+                background: white;
+            }
+
+            /* Vidéo en arrière-plan */
+            .video-validation {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                inset: 0;
+                object-fit: cover;
+            }
+
+        </style>
+    </head>
+    <body>
+     <div class ="container" style="display:flex; flex-direction:row;border-color:rgb(255 255 255 / 0); box-shadow: 0 0 10px 2px rgb(0 0 0 / 0.68);">
+        <div class="menuContacts" style="text-align:center;border-style:groove ;border-top-right-radius:25px;border-bottom-right-radius:25px; margin-right:00px;background-color:#010147FF; color: white; padding-left:15px; padding-right : 10px; width: 15%;display:flex; flex-direction: column; align-items: center;">
+            <img src="carnet-dadresses.png" alt="introuvable" style="width:70px ; height:70px; margin-top:15px; background-color:transparent;">
+            <h2 style="font-size: 25px; margin:00px;"><pre> Mon Carnet
+D'adresses</pre></h2>
+
+            <div id="Tous_contacts" style="display: flex; flex-direction: row; align-items: center; color:rgb(255 255 255);border-radius:10px;padding:08px;width:100%;">
+                <img src="groupe.png" alt="image introuvable" style="width:25px;height:25px; background-color:transparent;">
+                <h5 id="Contacts_ligne" style="margin:00px; padding-left:5px;">Tous Mes Contacts </h5>
+            </div>
+
+            <div id="favoris" style="display: flex; flex-direction: row; align-items:center; color:rgba(255, 255, 255, 0.7);border-radius:10px;padding:08px;width:100%; margin-top:05px">
+                <img src="favoris.png" alt="image introuvable" style="width:25px;height:25px; background-color:transparent;">
+                <h5 id="favoris_ligne" style="margin:00px; padding-left:15px;color:white;">Mes Favoris</h5>
+            </div>
+
+            <img src="Carnet.png" alt="image introuvable" style="width:85%;height:25%; background-color:transparent; margin-top:70%;">
+
+            <p style = "color:rgba(255, 255, 255, 0.7)"><q> Gardez vos contacts bien organisés </q></p>
+        </div>
+
+
+         <div  id="sidebar" style="display:flex;flex-direction:column;width: 100%;background-color:white;margin-left: 08px">
+
+             <div class="header" style="display:flex; flex-direction:row;justify-content:space-between; padding-top:15px;padding-bottom:25px;background-color:white;margin-bottom: 10px;box-shadow:  0 03px 2px rgb(100 100 100 / 0.73);border-bottom-right-radius: 10px;border-bottom-left-radius: 10px;">
+
+                 <img id="soleil" src="soleil.png" alt="image introuvable" style="width:40px; height:40px;margin-left:15px; box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.3);padding:5px; border-radius:50%; background-color:white;" title="Mode sombre">
+
+                 <div class="nameHeader" style="display: flex; flex-direction: row; align-items: center; justify-content: center; border-radius: 15px; background-color: #010147FF; padding:05px 10px 05px 10px; margin-top: 10px;box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.68); margin-right: 15px;" id="ajouterContact">
+                     <img src="plus.png" alt="image introuvable" style="width:20px; height:20px; margin-right: 10px; background-color: white; border-radius: 50%; padding: 5px;">
+                     <p style="color:white; font-family: inter, sans-serif;">Ajouter un contact</p>
+                 </div>
+            </div>
+             <div  style="height: 100%; display:flex;justify-content: space-between; flex-direction:row; margin:00px 10px 00px 10px;">
+                 <div id="sidebarContacts" style="padding-right:00px;width:100%; height: 100%; background-color: white;box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.01);border-radius :25px;">                                                                <!--les contacts-->
+
+                     <div  style="display: flex; flex-direction:row; justify-content: right; ;margin-bottom:10px">                                                              <!--en tete-->
+                         <div id="bouton_recherche" style="margin-right: 40px;border-radius:15px;background-color: rgb(100 100 100 / 0.09); padding:00px; width:30%;height: 40px; display:flex;align-items: center; justify-content:space-between; margin-top:10px;">
+                             <input type="text" name="name" placeholder="Recherche un contact" style="padding:00px;border:none; outline: none; background-color: transparent;margin-left: 10px;" required>
+                             <button id = "SearchBouton" type="submit" value="Envoyer" style="border:none; background-color: transparent;padding-right: 00px; margin-right: 25px; text-align:right;"><img src="chercher.png" alt="image introuvable" style="width:20px; height:15px;;"></button>
+                         </div>
+                     </div>
+
+                     <div id="listeContacts" style="display:flex; flex-direction:column; height: 79% ; width:100%; margin-top:00px; margin-bottom:00px; padding-right: 10px;">
+
+                     </div>
+                 <div style="display:flex; flex-direction: row; justify-content: left;">
+                     <select style="border-radius:10px;border:none;outline: none; background-color: transparent; margin-left: 10px; font-size :17px;" id="contactsParPage">
+                         <option value="4">04 par page </option>
+                         <option value="5">05 par page </option>
+                         <option value="6">06 par page </option>
+                     </select>
+                      <div id="pagination">1</div>
+                 </div>
+                 </div>
+
+             <div class="formula" style="display:none;border-radius: 25px;box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.66);width: 30% ;height: 96%; margin : 00px 10px 00px 10px; padding:00px 00px 10px  00px;">
+
+                 <div  style="width: 100%; height: 15%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px 2px rgb(100 100 100 / 0.21);margin-top : 00px; border-radius: 25px 25px 00px 00px;  background-color: #010147FF; color: white">
+                     <img id="ouvrirFenetrePhoto" src="ajouter.png" alt="image introuvable" style="width:30px;height: 30px;padding:5px; background-color: white; border-radius:50%;" title="Importer une image">
+                     <h3 style="padding-left:07px; font-family:inter,sans-serif;"> Ajouter un contact</h3>
+                 </div>
+                 <form id="formulaire" style="display:flex;flex-direction: column; width: 100%;height: 85%; border-radius:25px;font-size: 15px;padding-top:00px;">
+
+                    <span style="text-align: left;margin:15px 00px 00px 30px;">
+                         <label  class="words"><strong>Nom :</strong></label><br>
+                         <input id="Nom" type="text" placeholder="Ex:Tialoh" name="nom">
+                         <p id="erreur1" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+
+                     <span style="text-align: left; margin:15px 00px 00px 30px;">
+                         <label  class="words"><strong>Prenom :</strong></label><br>
+                         <input id="Prenom" type="text" placeholder="Ex:Yvan Raphael" name="Prenom" >
+                         <p id="erreur2" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+
+                     <span style="text-align: left;margin:15px 00px 00px 30px;">
+                         <label class="words"><strong>Téléphone :</strong></label><br>
+                         <input id="Numero"  type="tel" placeholder="Ex:+237689206701" name="Telephone">
+                         <p id="erreur3" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+
+                     <span style="text-align: left;margin:15px 00px 00px 30px;">
+                         <label  class="words"><strong>Email :</strong></label><br>
+                         <input id="email"  type="email" placeholder="Ex:binyamyvan@gmail.com" name="Email" >
+                         <p id="erreur4" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+
+                     <div style="display:flex; flex-direction:row; justify-content:space-between; width: 100%;">
+                     <span style="text-align: left; margin:15px 00px 00px 30px;">
+                         <label  class="words"><strong>Date de naissance :</strong></label><br>
+                         <input id="date_naissance" type="date" name="DateNaissance" >
+                         <p id="erreur7" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+
+                         <span style="text-align: left; margin:15px 00px 00px 30px;">
+                         <label  class="words"><strong>Lieu de naissance :</strong></label><br>
+                         <input id="lieu_naissance" type="text" placeholder="Ex:Yaoundé" name="LieuNaissance" style="width: 78%;">
+                         <p id="erreur8" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+                     </div>
+
+                     <div style="display:flex; flex-direction:row; justify-content:space-between; width: 100%;">
+                     <span style="text-align: left;margin:15px 00px 00px 30px;">
+                         <label  class="words"><strong>Ville :</strong></label><br>
+                         <input id="ville"  type="text" placeholder="Ex:Yaoundé" name="Ville" >
+                         <p id="erreur5" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+
+                     <span style="text-align: left;margin:15px 00px 00px 30px;">
+                         <label  class="words"><strong>Profession :</strong></label><br>
+                         <input id="profession"  type="text" placeholder="Ex:Ingénieur" name="Profession" style="width: 77%;">
+                         <p id="erreur6" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+                     </div>
+                     <span style="text-align: left;margin:00px 00px 00px 30px; display:flex; flex-direction: row; justify-content: space-between;">
+                         <p class="words"><strong>Favoris ?</strong></p>
+                         <label class="switch" >
+                         <input type="checkbox" id="monSwitch" style="margin-right: 20px;">
+                         <span class="slider"></span>
+                         </label>
+                    </span>
+
+                     <span style=" display:flex; flex-direction: row;align-items: center;margin:15px 00px 15px 30px;justify-content:space-between;gap: 10px;">
+                         <button id="bouton_Envoyer" type="submit" value="envoyer" style="background-color: #010147FF;color:white;padding:10px; border:none; border-radius:10px; width: 300px;"><strong>Ajouter</strong></button>
+                         <button id="boutonAnnuler" type="button" value="Annuler" style="background-color: #FFFFFF52;color:black; margin-right: 20px;padding:10px;border-radius:10px;width: 300px; border-style:solid ;"><strong>Annuler</strong></button>
+                     </span>
+                 </form>
+             </div>
+             </div>
+         </div>
+     </div>
+
+
+     <!-- Fenêtre de modification -->
+     <div id="fenetreModification" class="modal">
+
+         <div class="contenu-modal">
+             <div style="display: flex; flex-direction: row;justify-content: center; align-items: center; background-color: #010147FF;color:white;padding-top:00px;border-top-right-radius: 25px;border-top-left-radius: 25px;">
+                 <img id="photoModifier" src="ajouter.png" alt="image introuvable" style="width:40px;height: 40px;padding:5px; background-color: white; border-radius:50%;margin-right: 10px;" title="Importer une image">
+             <h3 style="margin-top:15px;" >Modifier le contact</h3>
+             </div>
+
+             <form id="formModification">
+
+                 <label class="words" for="modifierNom"><strong> Nom : </strong></label>
+                 <input type="text" id="modifierNom" required>
+
+                 <label class="words" for="modifierPrenom"><strong>Prénom :</strong></label>
+                 <input type="text" id="modifierPrenom" required>
+
+                 <label class="words" for="modifierEmail"><strong>Email :</strong></label>
+                 <input type="email" id="modifierEmail" required>
+
+                 <label class="words" for="modifierNumero"><strong>Téléphone : </strong></label>
+                 <input type="tel" id="modifierNumero" required>
+
+                 <div style="display:flex; flex-direction:row; justify-content:space-between; width: 100%;">
+                     <span style="text-align: left; margin:15px 00px 00px 00px;">
+                         <label  class="words"><strong>Date de naissance :</strong></label><br>
+                         <input id="dateNaissanceModifier" type="date" name="DateNaissance" >
+                         <p id="erreur9" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+
+                     <span style="text-align: left; margin:15px 00px 00px 00px;">
+                         <label  class="words"><strong>Lieu de naissance :</strong></label><br>
+                         <input id="lieuNaissanceModifier" type="text" placeholder="Ex:Yaoundé" name="LieuNaissance" style="width: 87%;">
+                         <p id="erreur10" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+                 </div>
+
+                 <div style="display:flex; flex-direction:row; justify-content:space-between; width: 100%;">
+                     <span style="text-align: left;margin:15px 00px 00px 00px;">
+                         <label  class="words"><strong>Ville :</strong></label><br>
+                         <input id="villeModifier"  type="text" placeholder="Ex:Yaoundé" name="Ville" >
+                         <p id="erreur11" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+
+                     <span style="text-align: left;margin:15px 00px 00px 00px;">
+                         <label  class="words"><strong>Profession :</strong></label><br>
+                         <input id="professionModifier"  type="text" placeholder="Ex:Ingénieur" name="Profession" style="width: 87%;">
+                         <p id="erreur12" style="color:red; font-size: 12px; margin:00px; padding:00px;"></p>
+                     </span>
+                 </div>
+
+                 <div class="actions-modal">
+                 <button type="submit" style="background-color: #010147; color:white;" >Enregistrer</button>
+                 <button type="button" style="border-style:groove" id="annulerModification">Annuler :</button>
+                 </div>
+             </form>
+
+         </div>
+     </div>
+
+
+     <div id="suppressionVerifier" class="modales">
+         <form id="supressionFormulaire" >
+             <div style="display:flex;flex-direction: column;justify-content:center; align-items: center; " class="contenu-modal">
+                 <h3>Voulez-vous vraiment supprimer ce contacts ?</h3>
+                 <img src="suppression.png" alt="?" style="width:100px; height:100px;">
+                 <div class="actions-modal" >
+                     <button type="submit" style="background-color: #010147; color:white;">Supprimer</button>
+                     <button type="button" style="border-style:groove" id="annulerSuppression">Annuler</button>
+                 </div>
+             </div>
+         </form>
+     </div>
+
+     <div id="photoProfil">
+         <div class="contenu-modal">
+         <p><strong> Photo du contact </strong></p>
+         <img id="apercuPhoto" src="exemple.png" alt="Aperçu" style="margin-left:07%;"><br>
+          <input type="file" id="Image" accept="image/*" ><br>
+             <div style="justify-content:space-around; align-items: center;">
+                 <button type="button" style="background-color: #010147; color:white; padding:10px;margin-right:10px; border:none; border-radius:10px;" id="confirmerPhoto">Confirmer</button>
+                 <button type="button" style="border-style: groove;padding:10px; border-radius: 10px;margin-left:10px;" id="annulerPhoto">Annuler</button>
+             </div>
+     </div>
+     </div>
+
+     <div id="confirmation" class="modal">
+         <div class="contenu-modal confirmation-contenu">
+             <video autoplay muted loop playsinline class="video-validation">
+                 <source src="validation.mp4" type="video/mp4">
+             </video>
+         </div>
+     </div>
+     <script src="carnetScript.js"></script>
+    </body>
+    </html>
